@@ -1,7 +1,5 @@
 import { Link } from "react-router";
-import { GitHub } from "@mui/icons-material";
-
-const REPOSITORIO = "https://github.com/charlieyhs/rincones_boyaca";
+import { SECCIONES } from "./secciones";
 
 const CREDITOS_MAPA = [
   { nombre: "Leaflet", url: "https://leafletjs.com/" },
@@ -26,9 +24,9 @@ const Footer = () => (
       <nav className="app-footer-columna" aria-label="Secciones del pie de página">
         <h2>Explora</h2>
         <ul>
-          <li><Link to="/">Mapa de sitios</Link></li>
-          <li><Link to="/municipios">Municipios</Link></li>
-          <li><Link to="/planes">Planes turísticos</Link></li>
+          {SECCIONES.map(({ to, label }) => (
+            <li key={to}><Link to={to}>{label}</Link></li>
+          ))}
         </ul>
       </nav>
 
@@ -46,15 +44,6 @@ const Footer = () => (
 
     <div className="app-footer-inferior">
       <p>© {anioActual} Occimaps</p>
-      <a
-        href={REPOSITORIO}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="app-footer-repo"
-      >
-        <GitHub fontSize="small" />
-        Código en GitHub
-      </a>
     </div>
   </footer>
 );

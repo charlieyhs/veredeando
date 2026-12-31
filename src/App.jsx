@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, NavLink, Route, Routes, useLocation } from "react-router";
+import { Route, Routes, useLocation } from "react-router";
 import Mapa from "./components/maps/Mapa"
 import PlanesPage from "./pages/PlanesPage";
 import PlanDetallePage from "./pages/PlanDetallePage";
@@ -8,7 +8,7 @@ import MunicipiosPage from "./pages/MunicipiosPage";
 import MunicipioPage from "./pages/MunicipioPage";
 import NoEncontradoPage from "./pages/NoEncontradoPage";
 import Footer from "./components/layout/Footer";
-import AcercaDe from "./components/layout/AcercaDe";
+import MenuSuperior from "./components/layout/MenuSuperior";
 import './app.css'
 
 /** Al cambiar de página, vuelve al inicio del scroll. */
@@ -24,20 +24,9 @@ function App() {
   return (
     <div className="app">
       <ScrollArriba />
-      <header className="app-header">
-        <Link to="/" className="app-header-titulo">Occimaps</Link>
-        <p className="app-header-subtitulo">
-          Descubre los rincones del occidente de Boyacá
-        </p>
-        <nav className="app-nav" aria-label="Secciones">
-          <NavLink to="/" end>Explorar mapa</NavLink>
-          <NavLink to="/municipios">Municipios</NavLink>
-          <NavLink to="/planes">Planes turísticos</NavLink>
-          <AcercaDe />
-        </nav>
-      </header>
+      <MenuSuperior />
 
-      <main className="app-content">
+      <main id="contenido" className="app-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Mapa />} />
           <Route path="/planes" element={<PlanesPage />} />
