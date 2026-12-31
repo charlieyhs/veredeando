@@ -1,8 +1,7 @@
 import styles from "./InfoSito.module.css"
-import { CameraAlt, Hiking, MonetizationOn, PushPin, RoomService, Star, Timeline, WatchLater } from "@mui/icons-material";
-import { Box, CardMedia, Chip, Grid, LinearProgress, Paper, Typography } from "@mui/material";
-import { colorCategoria } from "../../../utils/mapsUtil";
-import { tipoDe } from "../../../utils/lugares";
+import { CameraAlt, Hiking, MonetizationOn, PushPin, Timeline, WatchLater } from "@mui/icons-material";
+import { Alert, Box, CardMedia, Chip, Grid, Paper, Typography } from "@mui/material";
+import { colorSitio } from "../../../utils/experiencias";
 
 const panel = {
     p: 3,
@@ -14,12 +13,11 @@ const panel = {
 const filaInfo = { mb: 1, color: '#fff', display: 'flex', alignItems: 'center', gap: '5px' };
 
 /**
- * Contenido de la ficha de un lugar. Los atractivos traen actividades, galería
- * y calificación; los establecimientos traen servicios. Cada bloque se muestra
- * solo si el lugar tiene esos datos.
+ * Contenido de la ficha de un sitio. Cada bloque se muestra solo si el sitio
+ * tiene esos datos. Los sitios sin verificar (`demo`) llevan un aviso.
  */
 const InfoSitio = ({sitio}) => {
-    const color = colorCategoria(sitio.categoria);
+    const color = colorSitio(sitio);
     const titulo = (Icono, texto) => (
         <Typography variant="h6" sx={{ color, mb: 2, display: "flex", alignItems: "center" }}>
             <Icono sx={{ mr: 1 }} />
@@ -27,16 +25,18 @@ const InfoSitio = ({sitio}) => {
         </Typography>
     );
 
-    const chips = sitio.actividades?.length
-        ? { icono: Hiking, texto: "Actividades populares", items: sitio.actividades.map((a) => ({ id: a.id, nombre: a.nombre })) }
-        : sitio.servicios?.length
-            ? { icono: RoomService, texto: "Servicios", items: sitio.servicios.map((s) => ({ id: s, nombre: s })) }
-            : null;
+    const actividades = sitio.actividades ?? [];
     const tieneGaleria = sitio.galeria?.length > 0;
-    const etiquetaPrecio = tipoDe(sitio) === "ATRACTIVO" ? "Entrada" : "Precio";
 
     return (
         <Grid container spacing={3}>
+            {sitio.demo && (
+                <Grid size={{ xs: 12 }}>
+                    <Alert severity="warning">
+                        Sitio de ejemplo: esta información está sin verificar. Confírmala antes de viajar.
+                    </Alert>
+                </Grid>
+            )}
             <Grid container spacing={2} size={{ xs: 12 }}>
                 {sitio.imagen && (
                     <Grid size={{ xs: 12, sm: 6 }}>
@@ -69,11 +69,11 @@ const InfoSitio = ({sitio}) => {
                 </Grid>
             )}
 
-            {chips && (
+            {actividades.length > 0 && (
                 <Grid size={{ xs: 12, md: tieneGaleria ? 6 : 12 }}>
                     <Paper sx={panel}>
-                        {titulo(chips.icono, chips.texto)}
-                        {chips.items.map((item) => (
+                        {titulo(Hiking, "Qué se puede hacer")}
+                        {actividades.map((item) => (
                             <Chip
                                 key={item.id}
                                 label={item.nombre}
@@ -87,7 +87,7 @@ const InfoSitio = ({sitio}) => {
             )}
 
             {tieneGaleria && (
-                <Grid size={{ xs: 12, md: chips ? 6 : 12 }}>
+                <Grid size={{ xs: 12, md: actividades.length > 0 ? 6 : 12 }}>
                     <Paper sx={panel}>
                         {titulo(CameraAlt, "Galería")}
                         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
@@ -118,35 +118,12 @@ const InfoSitio = ({sitio}) => {
                     )}
                     {sitio.precio && (
                         <Typography variant="body2" sx={{ ...filaInfo, mb: 0 }}>
-                            <MonetizationOn sx={{color: '#eb974a'}} /> {etiquetaPrecio}: {sitio.precio}
+                            <MonetizationOn sx={{color: '#eb974a'}} /> Entrada: {sitio.precio}
                         </Typography>
                     )}
                 </Paper>
             </Grid>
 
-            {sitio.calificacion !== undefined && (
-                <Grid size={{ xs: 12 }}>
-                    <Box sx={{ mt: 3 }}>
-                        <Typography variant="h6" sx={{ color, mb: 1, display: "flex", alignItems: "center" }}>
-                            <Star sx={{ mr: 1 }} />
-                            Calificación promedio
-                        </Typography>
-                        <LinearProgress
-                            variant="determinate"
-                            value={(sitio.calificacion / 5) * 100}
-                            sx={{
-                                height: 8,
-                                borderRadius: 4,
-                                backgroundColor: "rgba(255,255,255,0.1)",
-                                "& .MuiLinearProgress-bar": { backgroundColor: color },
-                            }}
-                        />
-                        <Typography sx={{ mt: 1 }}>
-                            {sitio.calificacion} / 5 basado en {sitio.resenas} reseñas
-                        </Typography>
-                    </Box>
-                </Grid>
-            )}
         </Grid>
     );
 };

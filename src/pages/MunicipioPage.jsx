@@ -4,17 +4,15 @@ import {
   Alert, Box, Button, Chip, Grid, Paper, Tab, Table, TableBody, TableCell, TableContainer,
   TableHead, TableRow, Tabs, Typography,
 } from "@mui/material";
-import { ArrowBack, Directions, Map, Route, Tour } from "@mui/icons-material";
+import { ArrowBack, Directions, Landscape, Map, Route, Tour } from "@mui/icons-material";
 import NoEncontradoPage from "./NoEncontradoPage";
 import TarjetaLugar from "../components/lugares/TarjetaLugar";
 import TarjetaPlan from "../components/planes/TarjetaPlan";
 import MapaLugares from "../components/lugares/MapaLugares";
-import IconoTipo from "../components/lugares/IconoTipo";
 import {
-  ORDEN_TIPOS, TIPOS, contarPorTipo, distanciasAMunicipios, lugaresDeMunicipio,
-  obtenerMunicipio, ordenarPorDistancia, textoConteo, tipoDe,
+  distanciasAMunicipios, lugaresDeMunicipio, obtenerMunicipio, ordenarPorDistancia, textoSitios,
 } from "../utils/lugares";
-import { planesEnMunicipio } from "../utils/planes";
+import { planesEnMunicipio, textoPlanes } from "../utils/planes";
 import { formatearDistancia } from "../utils/geo";
 
 const Vacio = ({ children }) => (
@@ -23,10 +21,10 @@ const Vacio = ({ children }) => (
   </Paper>
 );
 
-const GrillaLugares = ({ lugares, municipio, tipo }) =>
+const GrillaLugares = ({ lugares, municipio }) =>
   lugares.length === 0 ? (
     <Vacio>
-      Todavía no hay {TIPOS[tipo].plural.toLowerCase()} registrados en {municipio.nombre}.
+      Todavía no hay sitios registrados en {municipio.nombre}.
     </Vacio>
   ) : (
     <Grid container spacing={2}>
@@ -83,26 +81,23 @@ const TablaDistancias = ({ municipio }) => (
 const MunicipioPage = () => {
   const { slug } = useParams();
   const municipio = obtenerMunicipio(slug);
-  const [pestana, setPestana] = useState(ORDEN_TIPOS[0]);
+  const [pestana, setPestana] = useState("SITIOS");
 
   if (!municipio) return <NoEncontradoPage mensaje="Este municipio no existe." />;
 
   const lugares = ordenarPorDistancia(lugaresDeMunicipio(municipio.slug), municipio.coords);
-  const conteo = contarPorTipo(lugares);
   const planes = planesEnMunicipio(municipio.slug);
   const hayEjemplos = lugares.some((l) => l.demo);
 
   const pestanas = [
-    ...ORDEN_TIPOS.map((tipo) => ({
-      id: tipo, label: `${TIPOS[tipo].corto} (${conteo[tipo]})`, icon: <IconoTipo tipo={tipo} />,
-    })),
+    { id: "SITIOS", label: `Sitios (${lugares.length})`, icon: <Landscape /> },
     { id: "PLANES", label: `Planes (${planes.length})`, icon: <Tour /> },
     { id: "DISTANCIAS", label: "Distancias", icon: <Route /> },
   ];
 
   return (
     <div className="pagina">
-      <title>{`${municipio.nombre} | Occimaps`}</title>
+      <title>{`${municipio.nombre} | Veredeando`}</title>
 
       <Button component={Link} to="/municipios" startIcon={<ArrowBack />} color="success" sx={{ mb: 2 }}>
         Todos los municipios
@@ -122,14 +117,8 @@ const MunicipioPage = () => {
             </Typography>
             <Typography sx={{ opacity: 0.95, lineHeight: 1.7 }}>{municipio.resumen}</Typography>
             <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-              {ORDEN_TIPOS.map((tipo) => (
-                <Chip
-                  key={tipo}
-                  icon={<IconoTipo tipo={tipo} sx={{ color: "#fff !important" }} />}
-                  label={textoConteo(conteo[tipo], tipo)}
-                  sx={{ bgcolor: "rgba(255,255,255,0.18)", color: "#fff" }}
-                />
-              ))}
+              <Chip icon={<Landscape sx={{ color: "#fff !important" }} />} label={textoSitios(lugares.length)} sx={{ bgcolor: "rgba(255,255,255,0.18)", color: "#fff" }} />
+              <Chip icon={<Tour sx={{ color: "#fff !important" }} />} label={textoPlanes(planes.length)} sx={{ bgcolor: "rgba(255,255,255,0.18)", color: "#fff" }} />
             </Box>
             <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: "auto", pt: 1 }}>
               <Button
@@ -164,7 +153,7 @@ const MunicipioPage = () => {
 
       {hayEjemplos && (
         <Alert severity="info" sx={{ mb: 2 }}>
-          Los establecimientos marcados como “Ejemplo” son ficticios y sirven para mostrar cómo se verá la ficha.
+          Los sitios marcados como “Ejemplo” están sin verificar. Confirma la información antes de viajar.
         </Alert>
       )}
 
@@ -183,13 +172,7 @@ const MunicipioPage = () => {
         ))}
       </Tabs>
 
-      {ORDEN_TIPOS.includes(pestana) && (
-        <GrillaLugares
-          tipo={pestana}
-          municipio={municipio}
-          lugares={lugares.filter((l) => tipoDe(l) === pestana)}
-        />
-      )}
+      {pestana === "SITIOS" && <GrillaLugares municipio={municipio} lugares={lugares} />}
 
       {pestana === "PLANES" && (planes.length === 0 ? (
         <Vacio>Todavía no hay planes turísticos que pasen por {municipio.nombre}.</Vacio>

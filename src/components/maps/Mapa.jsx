@@ -7,6 +7,7 @@ import { useMapFilters } from "../../hooks/useMapFilters";
 import { MapFiltersProvider } from "../../providers/MapFiltersProvider";
 import { Button, IconButton, useMediaQuery, useTheme} from "@mui/material";
 import { List, Map, MenuOpen } from "@mui/icons-material";
+import { textoSitios } from "../../utils/lugares";
 import ViewMode from "./toggle/ViewMode";
 import DialogInfoSitio from "./dialogs/DialogInfoSitio";
 
@@ -61,7 +62,7 @@ function MapaCore() {
 
         {/* Contador */}
         <p className={styles.resultsCount}>
-          {sitiosFiltrados.length} lugares encontrados
+          {textoSitios(sitiosFiltrados.length)} {sitiosFiltrados.length === 1 ? 'encontrado' : 'encontrados'}
         </p>
 
         {/* Switch vista */}

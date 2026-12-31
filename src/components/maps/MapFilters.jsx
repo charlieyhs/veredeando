@@ -18,7 +18,7 @@ import { useMapFilters } from "../../hooks/useMapFilters";
 import styles from "./mapa.module.css";
 import { ESMERALDA_OSCURO } from "../../constants";
 import { useState } from "react";
-import { coloresCategorias } from "../../utils/mapsUtil";
+import { EXPERIENCIAS } from "../../utils/experiencias";
 import { listarMunicipios } from "../../utils/lugares";
 
 const municipiosOrdenados = [...listarMunicipios()].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
@@ -27,14 +27,14 @@ const MapFilters = ({ open, onClose }) => {
 
   const {aplicarFiltros, limpiarFiltros, filtroMunicipio} = useMapFilters();
   const [textoBusqueda, setTextoBusqueda] = useState('');
-  const [categorias, setCategorias] = useState([]);
+  const [experiencias, setExperiencias] = useState([]);
   const [municipio, setMunicipio] = useState(filtroMunicipio);
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const handleChangeCategoria = (id) => {
-    setCategorias((prev) => 
+  const handleChangeExperiencia = (id) => {
+    setExperiencias((prev) => 
       prev.includes(id) 
         ? prev.filter((x) => x !== id)
         : [...prev, id]
@@ -44,7 +44,7 @@ const MapFilters = ({ open, onClose }) => {
   const handleAplicarFiltros = () => {
     const filtros = {
       textoBusqueda,
-      categorias,
+      experiencias,
       municipio,
     };
     aplicarFiltros(filtros);
@@ -55,7 +55,7 @@ const MapFilters = ({ open, onClose }) => {
 
   const handleLimpiarFiltros = () => {
     setTextoBusqueda('');
-    setCategorias([]);
+    setExperiencias([]);
     setMunicipio('');
     limpiarFiltros();
   };
@@ -67,7 +67,7 @@ const MapFilters = ({ open, onClose }) => {
         {/* Buscador */}
         <TextField
           className={styles.searchInput}
-          placeholder="Buscar lugares..."
+          placeholder="Buscar sitios..."
           value={textoBusqueda}
           color="success"
           onChange={(e) => setTextoBusqueda(e.target.value)}
@@ -91,6 +91,7 @@ const MapFilters = ({ open, onClose }) => {
         {/* Municipio */}
         <TextField
           select
+          fullWidth
           label="Municipio"
           size="small"
           color="success"
@@ -104,7 +105,7 @@ const MapFilters = ({ open, onClose }) => {
           ))}
         </TextField>
 
-        {/* Categorias */}
+        {/* Experiencias */}
         <Accordion
           elevation={0}
           square
@@ -127,34 +128,33 @@ const MapFilters = ({ open, onClose }) => {
 		          margin: 0,
 		        },
 	        }}>
-              <Typography component="span">Categorias</Typography>
+              <Typography component="span">Experiencias</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
               pt: 0,
             }}
           >
-            {/* Categorías */}
             <div className={styles.filter_container}>
               <FormGroup className={styles.wraper_checkbox}>
-                {coloresCategorias.map((cat) => {
+                {EXPERIENCIAS.map((exp) => {
                   return (
                     <FormControlLabel 
                       sx={{
                           margin: 0,
                           padding: 0,
                       }}
-                      key={cat.id}
+                      key={exp.id}
                       control={<Checkbox
-                          checked={categorias.includes(cat.id)}
-                          onChange={() => handleChangeCategoria(cat.id)}
+                          checked={experiencias.includes(exp.id)}
+                          onChange={() => handleChangeExperiencia(exp.id)}
                           sx={{
-                            borderColor: cat.color,
-                            color: cat.color,
+                            borderColor: exp.color,
+                            color: exp.color,
                             padding: '2px',
                           }}
                         />}
-                      label={cat.label}
+                      label={exp.label}
                     />
                   );
                 })}

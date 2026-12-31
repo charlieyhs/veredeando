@@ -1,7 +1,6 @@
 import styles from './mapa.module.css';
-import { colorCategoria } from '../../utils/mapsUtil';
+import { colorSitio, textoExperiencias } from '../../utils/experiencias';
 import { truncar } from '../../utils/texto';
-import { StarBorder } from '@mui/icons-material';
 
 const PopupCard = ({ sitio, onOpenInfo }) => {
   return (
@@ -14,15 +13,9 @@ const PopupCard = ({ sitio, onOpenInfo }) => {
       <div style={{padding: '15px'}}>
 
         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-          <p style={{margin: 0, color: colorCategoria(sitio.categoria) }}>
-            {sitio.categoria}{sitio.demo ? ' · Ejemplo' : ''}
+          <p style={{margin: 0, color: colorSitio(sitio) }}>
+            {textoExperiencias(sitio)}{sitio.demo ? ' · Ejemplo' : ''}
           </p>
-          {sitio.calificacion !== undefined && (
-            <div style={{display: 'flex', alignItems: 'center',}}>
-              <StarBorder style={{fontSize: 'large', color: '#EAB308',}} sx={{ mr: 1 }} />
-              <p style={{margin: 0, fontWeight: 'bold'}}>{sitio.calificacion}</p>
-            </div>
-          )}
         </div>
         <h3 className={styles.popupTitle}>{sitio.nombre}</h3>
         <p className={styles.popupDescription}>

@@ -1,8 +1,7 @@
 import { Link } from "react-router";
 import { Box, Card, CardActionArea, CardContent, CardMedia, Chip, Typography } from "@mui/material";
-import { NearMe } from "@mui/icons-material";
-import IconoTipo from "./IconoTipo";
-import { TIPOS, tipoDe } from "../../utils/lugares";
+import { Landscape, NearMe } from "@mui/icons-material";
+import { colorSitio, textoExperiencias } from "../../utils/experiencias";
 import { formatearDistancia } from "../../utils/geo";
 import { truncar } from "../../utils/texto";
 
@@ -10,9 +9,8 @@ import { truncar } from "../../utils/texto";
  * Tarjeta que lleva a la ficha de un lugar. Si el lugar trae `distancia` (km),
  * la muestra con el texto `referencia` ("del casco urbano", "de aquí"...).
  */
-const TarjetaLugar = ({ lugar, referencia = "de aquí", mostrarTipo = false }) => {
-  const tipo = tipoDe(lugar);
-  const { color, singular } = TIPOS[tipo];
+const TarjetaLugar = ({ lugar, referencia = "de aquí" }) => {
+  const color = colorSitio(lugar);
 
   return (
     <Card sx={{ height: "100%", borderRadius: 3, boxShadow: 2 }}>
@@ -30,15 +28,13 @@ const TarjetaLugar = ({ lugar, referencia = "de aquí", mostrarTipo = false }) =
               background: `linear-gradient(135deg, ${color} 0%, ${color}b3 100%)`, color: "#fff",
             }}
           >
-            <IconoTipo tipo={tipo} sx={{ fontSize: 40 }} />
+            <Landscape sx={{ fontSize: 40 }} />
           </Box>
         )}
         <CardContent sx={{ flex: 1, display: "flex", flexDirection: "column", gap: 0.75 }}>
           <Box sx={{ display: "flex", gap: 0.5, flexWrap: "wrap" }}>
-            {mostrarTipo && (
-              <Chip size="small" label={singular} sx={{ bgcolor: color, color: "#fff" }} />
-            )}
-            {lugar.demo && <Chip size="small" color="warning" variant="outlined" label="Ejemplo" />}
+            <Chip size="small" label={textoExperiencias(lugar)} sx={{ bgcolor: color, color: "#fff" }} />
+            {lugar.demo && <Chip size="small" color="warning" label="Ejemplo" />}
           </Box>
           <Typography variant="subtitle1" component="h3" sx={{ fontWeight: "bold", lineHeight: 1.3 }}>
             {lugar.nombre}

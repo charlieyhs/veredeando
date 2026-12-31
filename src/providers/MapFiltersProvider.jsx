@@ -9,7 +9,7 @@ export function MapFiltersProvider({ children }) {
   const [searchParams] = useSearchParams();
   const municipioInicial = obtenerMunicipio(searchParams.get("municipio"))?.slug ?? "";
 
-  const [filtroCategoria, setFiltroCategoria] = useState(null);
+  const [filtroExperiencias, setFiltroExperiencias] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [filtroMunicipio, setFiltroMunicipio] = useState(municipioInicial);
 
@@ -19,8 +19,8 @@ export function MapFiltersProvider({ children }) {
     if (filtroMunicipio)
       filtered = filtered.filter((s) => s.municipio === filtroMunicipio);
 
-    if (filtroCategoria?.length > 0)
-      filtered = filtered.filter((s) => filtroCategoria.includes(s.categoria));
+    if (filtroExperiencias?.length > 0)
+      filtered = filtered.filter((s) => s.experiencias.some((e) => filtroExperiencias.includes(e)));
 
     const busqueda = normalizarTexto(searchTerm?.trim());
     if (busqueda)
@@ -30,7 +30,7 @@ export function MapFiltersProvider({ children }) {
       );
 
     return filtered;
-  }, [filtroCategoria, searchTerm, filtroMunicipio]);
+  }, [filtroExperiencias, searchTerm, filtroMunicipio]);
 
   const municipiosVisibles = useMemo(
     () => listarMunicipios().filter((m) => !filtroMunicipio || m.slug === filtroMunicipio),
@@ -39,12 +39,12 @@ export function MapFiltersProvider({ children }) {
 
   const aplicarFiltros = (filtros) => {
     setSearchTerm(filtros.textoBusqueda);
-    setFiltroCategoria(filtros.categorias);
+    setFiltroExperiencias(filtros.experiencias);
     setFiltroMunicipio(filtros.municipio ?? "");
   };
   const limpiarFiltros = () => {
     setSearchTerm(null);
-    setFiltroCategoria(null);
+    setFiltroExperiencias(null);
     setFiltroMunicipio("");
   }
   const value = useMemo(() => ({

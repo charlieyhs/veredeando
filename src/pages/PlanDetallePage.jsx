@@ -11,11 +11,11 @@ import NoEncontradoPage from "./NoEncontradoPage";
 import {
   distanciaKm, formatearPrecio, obtenerPlan, paradasPorDia, textoDuracion, urlRutaGoogleMaps,
 } from "../utils/planes";
-import { colorCategoria } from "../utils/mapsUtil";
+import { colorSitio, textoExperiencias } from "../utils/experiencias";
 
 const urlWhatsApp = (numero, titulo) =>
   `https://wa.me/${numero}?text=${encodeURIComponent(
-    `Hola, me interesa el plan "${titulo}" que vi en Occimaps.`
+    `Hola, me interesa el plan "${titulo}" que vi en Veredeando.`
   )}`;
 
 const Seccion = ({ titulo, children }) => (
@@ -29,7 +29,7 @@ const Seccion = ({ titulo, children }) => (
 
 const Parada = ({ parada }) => {
   const { sitio } = parada;
-  const color = colorCategoria(sitio.categoria);
+  const color = colorSitio(sitio);
   return (
     <Box sx={{ display: "flex", gap: 2, alignItems: "flex-start" }}>
       <Box
@@ -40,13 +40,15 @@ const Parada = ({ parada }) => {
       >
         {parada.numero}
       </Box>
-      <Box
-        component="img"
-        src={sitio.imagen}
-        alt={sitio.nombre}
-        loading="lazy"
-        sx={{ width: { xs: 72, sm: 110 }, height: { xs: 72, sm: 80 }, objectFit: "cover", borderRadius: 2, flexShrink: 0 }}
-      />
+      {sitio.imagen && (
+        <Box
+          component="img"
+          src={sitio.imagen}
+          alt={sitio.nombre}
+          loading="lazy"
+          sx={{ width: { xs: 72, sm: 110 }, height: { xs: 72, sm: 80 }, objectFit: "cover", borderRadius: 2, flexShrink: 0 }}
+        />
+      )}
       <Box sx={{ minWidth: 0 }}>
         <Typography
           component={Link}
@@ -56,7 +58,7 @@ const Parada = ({ parada }) => {
           {sitio.nombre}
         </Typography>
         <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap", my: 0.5 }}>
-          <Chip size="small" label={sitio.categoria} sx={{ bgcolor: color, color: "#fff" }} />
+          <Chip size="small" label={textoExperiencias(sitio)} sx={{ bgcolor: color, color: "#fff" }} />
           <Typography variant="body2" color="text.secondary" sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
             <Schedule fontSize="small" /> {parada.duracion}
           </Typography>
@@ -85,7 +87,7 @@ const PlanDetallePage = () => {
 
   return (
     <div className="pagina">
-      <title>{`${plan.titulo} | Occimaps`}</title>
+      <title>{`${plan.titulo} | Veredeando`}</title>
 
       <Button component={Link} to="/planes" startIcon={<ArrowBack />} color="success" sx={{ mb: 2 }}>
         Todos los planes
@@ -95,7 +97,9 @@ const PlanDetallePage = () => {
       <Box
         sx={{
           position: "relative", borderRadius: 3, overflow: "hidden", mb: 3, minHeight: { xs: 220, sm: 320 },
-          backgroundImage: `linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.1)), url(${plan.imagen})`,
+          backgroundImage: plan.imagen
+            ? `linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.1)), url(${plan.imagen})`
+            : "linear-gradient(120deg, #003d2e 0%, #009b77 70%, #00b4c8 100%)",
           backgroundSize: "cover", backgroundPosition: "center", color: "#fff",
           display: "flex", flexDirection: "column", justifyContent: "flex-end", p: { xs: 2, sm: 4 },
         }}

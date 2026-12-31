@@ -19,7 +19,7 @@ function manualChunks(id) {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: "/rincones_boyaca/",
+  base: "/veredeando/",
   build: {
     // Se despliega con GitHub Actions (.github/workflows/deploy.yml); no se versiona.
     outDir: 'dist',

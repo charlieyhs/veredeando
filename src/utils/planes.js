@@ -46,6 +46,9 @@ export function formatearPrecio({ valor, moneda, unidad }) {
   return unidad ? `${monto} ${unidad}` : monto;
 }
 
+/** "1 plan", "3 planes". */
+export const textoPlanes = (n) => `${n} ${n === 1 ? 'plan' : 'planes'}`;
+
 export const textoDuracion = (dias) => (dias === 1 ? '1 día' : `${dias} días`);
 
 /** Ruta en Google Maps que pasa por todas las paradas en orden. */

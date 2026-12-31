@@ -14,7 +14,7 @@ const Footer = () => (
   <footer className="app-footer">
     <div className="app-footer-contenido">
       <section className="app-footer-marca">
-        <Link to="/" className="app-footer-titulo">Occimaps</Link>
+        <Link to="/" className="app-footer-titulo">Veredeando</Link>
         <p>
           Sitios turísticos y planes para recorrer el occidente de Boyacá,
           Colombia, desde un mapa interactivo.
@@ -43,7 +43,7 @@ const Footer = () => (
     </div>
 
     <div className="app-footer-inferior">
-      <p>© {anioActual} Occimaps</p>
+      <p>© {anioActual} Veredeando</p>
     </div>
   </footer>
 );

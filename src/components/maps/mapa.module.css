@@ -555,21 +555,6 @@
   color: white;
 }
 
-.listCardRating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #1f2937;
-}
-
-.ratingCount {
-  color: #6b7280;
-  font-size: 12px;
-  font-weight: 400;
-}
-
 .listCardTitle {
   margin: 0;
   font-size: 18px;
@@ -589,23 +574,6 @@
   font-size: 14px;
   color: #6b7280;
   line-height: 1.5;
-}
-
-.listCardFooter {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 8px;
-  padding-top: 12px;
-  border-top: 1px solid #e5e7eb;
-}
-
-.listCardPrice {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--esmeralda-claro);
-  display: flex;
-  align-items: center;
 }
 
 .listCardButton {

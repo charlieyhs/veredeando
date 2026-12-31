@@ -1,13 +1,13 @@
 import { Directions, Navigation, PushPin } from "@mui/icons-material";
 import { Box, Button, Paper, Typography } from "@mui/material";
-import { colorCategoria } from "../../../utils/mapsUtil";
+import { colorSitio } from "../../../utils/experiencias";
 
 /**
  * Indicaciones para llegar al sitio: abre la ruta en Google Maps o Waze
  * desde la ubicación actual del usuario hasta las coordenadas del sitio.
  */
 const ComoLlegar = ({ sitio }) => {
-  const color = colorCategoria(sitio.categoria);
+  const color = colorSitio(sitio);
   const [lat, lng] = sitio.coords;
 
   const opciones = [

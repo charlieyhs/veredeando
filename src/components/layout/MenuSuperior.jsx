@@ -46,7 +46,7 @@ const Marca = ({ onClick }) => (
     <Landscape aria-hidden="true" />
     <Box sx={{ minWidth: 0 }}>
       <Typography component="span" sx={{ display: "block", fontWeight: 700, fontSize: "1.2rem", lineHeight: 1.2 }}>
-        Occimaps
+        Veredeando
       </Typography>
       <Typography
         component="span"

@@ -2,7 +2,11 @@ import styles from './mapa.module.css';
 import { IconButton } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { Circle, ExpandLess, ExpandMore, MyLocation } from '@mui/icons-material';
-import { coloresCategorias } from '../../utils/mapsUtil';
+import { EXPERIENCIAS, experienciaPrincipal } from '../../utils/experiencias';
+import { todosLosLugares } from '../../utils/lugares';
+
+/** Solo las experiencias que dan color a algún pin. */
+const LEYENDA = EXPERIENCIAS.filter(({ id }) => todosLosLugares.some((l) => experienciaPrincipal(l) === id));
 
 /** En pantallas pequeñas la leyenda arranca plegada para no tapar el mapa. */
 const leyendaAbiertaInicial = () => {
@@ -56,7 +60,7 @@ const MapFooter = ({ mapStyle, setMapStyle, setUserLocation }) => {
         </button>
         {leyendaAbierta && (
           <ul id="leyenda-mapa" className={styles.leyendaLista}>
-            {coloresCategorias.map(({ color, id, label }) => (
+            {LEYENDA.map(({ color, id, label }) => (
               <li key={id}>
                 <Circle sx={{ color, fontSize: 16 }} />
                 {label}

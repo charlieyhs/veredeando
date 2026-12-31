@@ -13,10 +13,10 @@ const FUNCIONES = [
   },
   {
     titulo: "Fichas por municipio",
-    texto: "Elige un municipio y mira sus atractivos, actividades, restaurantes, alojamientos, planes y distancias.",
+    texto: "Elige un municipio y mira sus sitios, planes y distancias.",
   },
   {
-    titulo: "Ficha de cada lugar",
+    titulo: "Ficha de cada sitio",
     texto: "Consulta la descripción, qué hay cerca y cómo llegar desde donde estás.",
   },
   {
@@ -29,7 +29,7 @@ const FUNCIONES = [
 const AcercaDe = ({ abierto, onCerrar }) => (
   <Dialog open={abierto} onClose={onCerrar} maxWidth="sm" fullWidth>
     <DialogTitle sx={{ fontWeight: 700 }}>
-      ¿Para qué sirve Occimaps?
+      ¿Para qué sirve Veredeando?
     </DialogTitle>
     <DialogContent>
       <p className="acerca-de-intro">

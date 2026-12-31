@@ -1,5 +1,5 @@
 import { MapContainer, TileLayer, Marker, Popup, ZoomControl } from 'react-leaflet';
-import { colorMarcadorPosicion, marcadorPosicionActual } from '../../utils/mapsUtil';
+import { marcadorSitio, marcadorPosicionActual } from '../../utils/mapsUtil';
 import MarcadoresVisibles from './MarcadoresVisibles';
 import PopupCard from './PopupCard';
 import MarcadoresMunicipios from './MarcadoresMunicipios';
@@ -55,7 +55,7 @@ const MapView = ({ sitios, municipios = [], onOpenInfo, enfoque }) => {
           renderMarcador={(sitio) => (
             <Marker
               position={sitio.coords}
-              icon={colorMarcadorPosicion(sitio.categoria)}
+              icon={marcadorSitio(sitio)}
               eventHandlers={{
                 click: () => {
                   if (ejecutarOpenInfo) {

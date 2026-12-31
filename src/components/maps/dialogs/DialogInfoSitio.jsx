@@ -17,11 +17,11 @@ import InfoSitio from "./InfoSitio";
 import ComoLlegar from "./ComoLlegar";
 import { useState } from "react";
 import { Link } from "react-router";
-import { colorCategoria } from "../../../utils/mapsUtil";
+import { colorSitio, textoExperiencias } from "../../../utils/experiencias";
 
 const DialogInfoSitio = ({ sitio, open, onClose, onVerEnMapa }) => {
   const [comoLlegar, setComoLlegar] = useState(false);
-  const color = colorCategoria(sitio.categoria);
+  const color = colorSitio(sitio);
   const pantallaPequena = useMediaQuery("(max-width: 768px)");
 
   const abrirDialogoRuta = () => {
@@ -73,7 +73,7 @@ const DialogInfoSitio = ({ sitio, open, onClose, onVerEnMapa }) => {
               {sitio.nombre}
             </h2>
             <Chip
-              label={sitio.categoria}
+              label={textoExperiencias(sitio)}
               size="small"
               sx={{
                 backgroundColor: color,
@@ -81,6 +81,7 @@ const DialogInfoSitio = ({ sitio, open, onClose, onVerEnMapa }) => {
                 mt: 1,
               }}
             />
+            {sitio.demo && <Chip label="Ejemplo" size="small" color="warning" sx={{ mt: 1, ml: 1 }} />}
           </Box>
         </Box>
         <IconButton onClick={onClose} sx={{ color: "#fff" }}>

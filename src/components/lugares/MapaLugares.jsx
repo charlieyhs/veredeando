@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { Link } from "react-router";
 import { MapContainer, Marker, Popup, TileLayer, ZoomControl } from "react-leaflet";
 import AjustarRecorrido from "../planes/AjustarRecorrido";
-import { colorMarcadorPosicion, marcadorMunicipio } from "../../utils/mapsUtil";
-import { TIPOS, tipoDe } from "../../utils/lugares";
+import { marcadorSitio, marcadorMunicipio } from "../../utils/mapsUtil";
+import { textoExperiencias } from "../../utils/experiencias";
 
 /**
  * Mapa pequeño con los lugares de una ficha. `centro` (opcional) es un
@@ -33,10 +33,10 @@ const MapaLugares = ({ lugares, centro }) => {
       {centro && <Marker position={centro.coords} icon={marcadorMunicipio(centro.nombre)} />}
 
       {lugares.map((lugar) => (
-        <Marker key={lugar.id} position={lugar.coords} icon={colorMarcadorPosicion(lugar.categoria)}>
+        <Marker key={lugar.id} position={lugar.coords} icon={marcadorSitio(lugar)}>
           <Popup>
             <div style={{ padding: 12, minWidth: 170 }}>
-              <small>{TIPOS[tipoDe(lugar)].singular}</small>
+              <small>{textoExperiencias(lugar)}{lugar.demo ? ' · Ejemplo' : ''}</small>
               <strong style={{ display: "block", margin: "2px 0 8px" }}>{lugar.nombre}</strong>
               <Link to={`/sitios/${lugar.id}`}>Ver ficha →</Link>
             </div>

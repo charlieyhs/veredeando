@@ -1,20 +1,21 @@
 import { Link } from "react-router";
 import { Box, Card, CardActionArea, CardContent, Chip, Grid, Typography } from "@mui/material";
-import IconoTipo from "../components/lugares/IconoTipo";
-import { ORDEN_TIPOS, contarPorTipo, listarMunicipios, lugaresDeMunicipio } from "../utils/lugares";
+import { Landscape, Tour } from "@mui/icons-material";
+import { listarMunicipios, lugaresDeMunicipio, textoSitios } from "../utils/lugares";
+import { planesEnMunicipio, textoPlanes } from "../utils/planes";
 
 const municipios = [...listarMunicipios()]
-  .map((m) => ({ ...m, conteo: contarPorTipo(lugaresDeMunicipio(m.slug)) }))
+  .map((m) => ({ ...m, sitios: lugaresDeMunicipio(m.slug).length, planes: planesEnMunicipio(m.slug).length }))
   .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 
 const MunicipiosPage = () => (
   <div className="pagina">
-    <title>Municipios | Occimaps</title>
+    <title>Municipios | Veredeando</title>
     <Typography variant="h4" component="h1" sx={{ fontWeight: "bold", color: "success.main" }}>
       Municipios del occidente
     </Typography>
     <Typography sx={{ mt: 1, mb: 3 }}>
-      Elige un municipio para ver sus atractivos, actividades, restaurantes, alojamientos, planes y distancias.
+      Elige un municipio para ver sus sitios, planes y distancias.
     </Typography>
 
     <Grid container spacing={2.5}>
@@ -33,15 +34,8 @@ const MunicipiosPage = () => (
               <CardContent sx={{ flex: 1, display: "flex", flexDirection: "column", gap: 1.5 }}>
                 <Typography variant="body2" color="text.secondary" sx={{ flex: 1 }}>{m.resumen}</Typography>
                 <Box sx={{ display: "flex", gap: 0.5, flexWrap: "wrap" }}>
-                  {ORDEN_TIPOS.map((tipo) => (
-                    <Chip
-                      key={tipo}
-                      size="small"
-                      variant="outlined"
-                      icon={<IconoTipo tipo={tipo} />}
-                      label={m.conteo[tipo]}
-                    />
-                  ))}
+                  <Chip size="small" variant="outlined" icon={<Landscape />} label={textoSitios(m.sitios)} />
+                  <Chip size="small" variant="outlined" icon={<Tour />} label={textoPlanes(m.planes)} />
                 </Box>
               </CardContent>
             </CardActionArea>
