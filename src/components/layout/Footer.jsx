@@ -1,8 +1,5 @@
 import { Link } from "react-router";
-import { GitHub } from "@mui/icons-material";
 import { SECCIONES } from "./secciones";
-
-const REPOSITORIO = "https://github.com/charlieyhs/rincones_boyaca";
 
 const CREDITOS_MAPA = [
   { nombre: "Leaflet", url: "https://leafletjs.com/" },
@@ -17,10 +14,10 @@ const Footer = () => (
   <footer className="app-footer">
     <div className="app-footer-contenido">
       <section className="app-footer-marca">
-        <Link to="/" className="app-footer-titulo">Rincones Boyacá</Link>
+        <Link to="/" className="app-footer-titulo">Veredeando</Link>
         <p>
-          Sitios turísticos y planes para recorrer Boyacá, Colombia, desde un
-          mapa interactivo.
+          Sitios turísticos y planes para recorrer el occidente de Boyacá,
+          Colombia, desde un mapa interactivo.
         </p>
       </section>
 
@@ -46,16 +43,7 @@ const Footer = () => (
     </div>
 
     <div className="app-footer-inferior">
-      <p>© {anioActual} Rincones Boyacá</p>
-      <a
-        href={REPOSITORIO}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="app-footer-repo"
-      >
-        <GitHub fontSize="small" />
-        Código en GitHub
-      </a>
+      <p>© {anioActual} Veredeando</p>
     </div>
   </footer>
 );

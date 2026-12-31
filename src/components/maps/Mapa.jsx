@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { useSearchParams } from "react-router";
 import MapFilters from "./MapFilters";
 import MapView from "./MapView";
 import CartasLugares from "./CartasLugares";
@@ -7,21 +8,32 @@ import { useMapFilters } from "../../hooks/useMapFilters";
 import { MapFiltersProvider } from "../../providers/MapFiltersProvider";
 import { Button, IconButton, useMediaQuery, useTheme} from "@mui/material";
 import { List, Map, MenuOpen } from "@mui/icons-material";
-import ViewMode from "./toggle/ViewMode";
+import { textoSitios } from "../../utils/lugares";
 import DialogInfoSitio from "./dialogs/DialogInfoSitio";
 
 function MapaCore() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
-  const { sitiosFiltrados } = useMapFilters();
+  const { sitiosFiltrados, municipiosVisibles } = useMapFilters();
 
   const [openInfoSitio, setOpenInfoSitio] = useState(false);
   const [sitio, setSitio] = useState(null);
-  const [viewMode, setViewMode] = useState("map");
+  // La vista va en el enlace (`/?vista=lista`): así el botón «Mapa» de abajo vuelve al mapa.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const viewMode = searchParams.get("vista") === "lista" ? "list" : "map";
   const [openFilters, setOpenFilters] = useState(false);
   const [enfoque, setEnfoque] = useState(null);
 
+
+  const setViewMode = useCallback((mode) => {
+    setSearchParams((previos) => {
+      const params = new URLSearchParams(previos);
+      if (mode === "list") params.set("vista", "lista");
+      else params.delete("vista");
+      return params;
+    }, { replace: true });
+  }, [setSearchParams]);
 
   const toggleFilters = useCallback(() => {
     setOpenFilters(prev => !prev);
@@ -45,7 +57,7 @@ function MapaCore() {
     setOpenInfoSitio(false);
     setViewMode("map");
     setEnfoque({ sitio, id: Date.now() });
-  }, []);
+  }, [setViewMode]);
 
   return (
     <div className={styles.mapContainer}>
@@ -61,12 +73,22 @@ function MapaCore() {
 
         {/* Contador */}
         <p className={styles.resultsCount}>
-          {sitiosFiltrados.length} sitios encontrados
+          {textoSitios(sitiosFiltrados.length)} {sitiosFiltrados.length === 1 ? 'encontrado' : 'encontrados'}
         </p>
 
         {/* Switch vista */}
         <div style={{display: 'flex', gap: '5px'}}>
-          {isMobile ? <ViewMode viewMode={viewMode} handleViewModeChange={handleViewModeChange} />
+          {isMobile ? (
+              <Button
+                onClick={() => handleViewModeChange(viewMode === "map" ? "list" : "map")}
+                startIcon={viewMode === "map" ? <List /> : <Map />}
+                size="small"
+                color="success"
+                variant="outlined"
+              >
+                {viewMode === "map" ? "Ver lista" : "Ver mapa"}
+              </Button>
+            )
             : <>
               <Button
                 onClick={() => handleViewModeChange("map")}
@@ -94,7 +116,12 @@ function MapaCore() {
 
       {/* Mapa o lista */}
       {viewMode === "map" ? (
-        <MapView sitios={sitiosFiltrados} onOpenInfo={handleOpenInfoSitio} enfoque={enfoque} />
+        <MapView
+          sitios={sitiosFiltrados}
+          municipios={municipiosVisibles}
+          onOpenInfo={handleOpenInfoSitio}
+          enfoque={enfoque}
+        />
       ) : (
         <CartasLugares 
           openFilters={openFilters} 

@@ -1,27 +1,11 @@
 import L from 'leaflet';
+import { colorExperiencia, colorSitio, experienciaPrincipal } from "./experiencias";
 import styles from "../components/maps/mapa.module.css";
 
-export const colors = {
-  HISTORICO: '#3b82f6',
-  MONUMENTO: '#ef4444',
-  COLONIAL: '#10b981',
-  NATURAL: '#f59e0b'
-};
-
-export const COLOR_DEFECTO = '#6366f1';
-
-export function colorCategoria(categoria) {
-  return colors[categoria] || COLOR_DEFECTO;
-}
-
-export const coloresCategorias = Object.entries(colors).map(([id, color]) => ({
-  id,
-  label: id.charAt(0) + id.slice(1).toLowerCase(),
-  color
-}));
-
-export function colorMarcadorPosicion(categoria) {
-  const color = colorCategoria(categoria);
+/** Pin de un sitio, con el color de su experiencia principal. */
+export function marcadorSitio(sitio) {
+  const color = colorSitio(sitio);
+  const clave = experienciaPrincipal(sitio);
   
   const svgIcon = `
     <svg width="40" height="50" viewBox="0 0 40 50" xmlns="http://www.w3.org/2000/svg">
@@ -30,11 +14,11 @@ export function colorMarcadorPosicion(categoria) {
       
       <!-- Pin con gradiente -->
       <defs>
-        <linearGradient id="grad-${categoria}" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id="grad-${clave}" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" style="stop-color:${color};stop-opacity:1" />
           <stop offset="100%" style="stop-color:${color};stop-opacity:0.8" />
         </linearGradient>
-        <filter id="shadow-${categoria}">
+        <filter id="shadow-${clave}">
           <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.3"/>
         </filter>
       </defs>
@@ -42,8 +26,8 @@ export function colorMarcadorPosicion(categoria) {
       <!-- Pin principal con filtro de sombra -->
       <path 
         d="M20 0 C9 0 0 9 0 20 C0 30 20 50 20 50 C20 50 40 30 40 20 C40 9 31 0 20 0 Z" 
-        fill="url(#grad-${categoria})"
-        filter="url(#shadow-${categoria})"
+        fill="url(#grad-${clave})"
+        filter="url(#shadow-${clave})"
       />
       
       <!-- Círculo interior brillante -->
@@ -59,7 +43,7 @@ export function colorMarcadorPosicion(categoria) {
   
   return new L.DivIcon({
     html: svgIcon,
-    className: `${styles.custom_marker} marker-${categoria}`,
+    className: `${styles.custom_marker} marker-${clave}`,
     iconSize: [40, 50],
     iconAnchor: [20, 50],
     popupAnchor: [0, -50]
@@ -67,7 +51,7 @@ export function colorMarcadorPosicion(categoria) {
 }
 
 /** Marcador circular con el número de la parada, para el itinerario de un plan. */
-export function marcadorNumerado(numero, color = COLOR_DEFECTO) {
+export function marcadorNumerado(numero, color) {
   return new L.DivIcon({
     html: `<div style="width:32px;height:32px;border-radius:50%;background:${color};color:#fff;
       border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;
@@ -98,5 +82,52 @@ export function marcadorPosicionActual() {
     className: 'user-location-icon',
     iconSize: [50, 50],
     iconAnchor: [25, 25],
+  });
+}
+
+/**
+ * Etiqueta con el nombre del municipio. El punto marca el casco urbano y el
+ * nombre queda debajo, para que los pines (que apuntan hacia abajo) no lo tapen.
+ */
+export function marcadorMunicipio(nombre, posicion = 'abajo') {
+  // posicion: 'abajo' | 'derecha' | 'izquierda', o null para mostrar solo el punto.
+  const etiqueta = posicion
+    ? `<div class="marcador-municipio marcador-municipio--${posicion}">${nombre}</div>`
+    : '';
+  return new L.DivIcon({
+    html: `<span class="marcador-municipio-punto"></span>${etiqueta}`,
+    className: 'marcador-municipio-wrapper',
+    iconSize: [0, 0],
+    iconAnchor: [0, 0],
+    popupAnchor: [0, -6],
+  });
+}
+
+/**
+ * Burbuja con la cantidad de lugares agrupados. El borde se reparte entre los
+ * colores de sus experiencias principales, en proporción a cuántos sitios hay de cada una.
+ */
+export function marcadorGrupo(lugares) {
+  const conteo = new Map();
+  lugares.forEach((l) => {
+    const id = experienciaPrincipal(l);
+    conteo.set(id, (conteo.get(id) ?? 0) + 1);
+  });
+  let acumulado = 0;
+  const tramos = [...conteo].map(([id, n]) => {
+    const desde = (acumulado / lugares.length) * 360;
+    acumulado += n;
+    const hasta = (acumulado / lugares.length) * 360;
+    return `${colorExperiencia(id)} ${desde}deg ${hasta}deg`;
+  });
+  const tamano = lugares.length >= 10 ? 48 : 42;
+
+  return new L.DivIcon({
+    html: `<div class="marcador-grupo" style="width:${tamano}px;height:${tamano}px;background:conic-gradient(${tramos.join(',')})">
+      <span>${lugares.length}</span></div>`,
+    className: 'marcador-grupo-wrapper',
+    iconSize: [tamano, tamano],
+    // Encima del punto, como los pines, para no tapar el nombre del municipio.
+    iconAnchor: [tamano / 2, tamano + 4],
   });
 }

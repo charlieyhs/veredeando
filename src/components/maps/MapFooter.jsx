@@ -1,11 +1,25 @@
 import styles from './mapa.module.css';
 import { IconButton } from '@mui/material';
-import { useCallback } from 'react';
-import { Circle, MyLocation } from '@mui/icons-material';
-import { coloresCategorias } from '../../utils/mapsUtil';
+import { useCallback, useState } from 'react';
+import { Circle, ExpandLess, ExpandMore, MyLocation } from '@mui/icons-material';
+import { EXPERIENCIAS, experienciaPrincipal } from '../../utils/experiencias';
+import { todosLosLugares } from '../../utils/lugares';
+
+/** Solo las experiencias que dan color a algún pin. */
+const LEYENDA = EXPERIENCIAS.filter(({ id }) => todosLosLugares.some((l) => experienciaPrincipal(l) === id));
+
+/** En pantallas pequeñas la leyenda arranca plegada para no tapar el mapa. */
+const leyendaAbiertaInicial = () => {
+  try {
+    return window.matchMedia('(min-width: 769px)').matches;
+  } catch {
+    return true;
+  }
+};
 
 const MapFooter = ({ mapStyle, setMapStyle, setUserLocation }) => {
-  
+  const [leyendaAbierta, setLeyendaAbierta] = useState(leyendaAbiertaInicial);
+
   const mapModes = [
     { id: 'satellite', label: 'Satélite' },
     { id: 'street', label: 'Mapa' },
@@ -33,13 +47,27 @@ const MapFooter = ({ mapStyle, setMapStyle, setUserLocation }) => {
 
   return (
     <div className={styles.map_footer}>
-      <div className={styles.glass_panel} style={{padding: '10px', position: 'absolute', right: '5px', bottom: 0}}>
-        {coloresCategorias.map(({ color, id, label }) => (
-          <div key={id} style={{display: 'flex', gap: '5px'}}>
-            <Circle sx={{color,}}/>
-            <p style={{color,}}>{label}</p>
-          </div>
-        ))}
+      <div className={`${styles.glass_panel} ${styles.leyenda}`}>
+        <button
+          type="button"
+          className={styles.leyendaBoton}
+          onClick={() => setLeyendaAbierta((abierta) => !abierta)}
+          aria-expanded={leyendaAbierta}
+          aria-controls="leyenda-mapa"
+        >
+          Leyenda
+          {leyendaAbierta ? <ExpandMore fontSize="small" /> : <ExpandLess fontSize="small" />}
+        </button>
+        {leyendaAbierta && (
+          <ul id="leyenda-mapa" className={styles.leyendaLista}>
+            {LEYENDA.map(({ color, id, label }) => (
+              <li key={id}>
+                <Circle sx={{ color, fontSize: 16 }} />
+                {label}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className={`${styles.glass_panel} ${styles.mapButtonsContainer}`}>

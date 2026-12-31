@@ -1,7 +1,9 @@
 import styles from './mapa.module.css'
-import { colorCategoria } from '../../utils/mapsUtil';
+import { colorSitio, textoExperiencias } from '../../utils/experiencias';
 import { truncar } from '../../utils/texto';
-import { MonetizationOn, PushPin, Star, Warning } from '@mui/icons-material';
+import BotonMiPlan from '../miplan/BotonMiPlan';
+import { Chip } from '@mui/material';
+import { Landscape, PushPin, Warning } from '@mui/icons-material';
 
 const CartasLugares = ({openFilters, sitiosFiltrados, handleOpenInfoSitio}) => {
 
@@ -15,46 +17,54 @@ const CartasLugares = ({openFilters, sitiosFiltrados, handleOpenInfoSitio}) => {
           </div>
         ) : (
           sitiosFiltrados.map((sitio) => (
-            <button 
-              key={sitio.id} 
-              className={styles.listCard}
-              onClick={() => handleOpenInfoSitio(sitio)}
-            >
-              <img 
-                src={sitio.imagen} 
-                alt={sitio.nombre}
-                className={styles.listCardImage}
-                loading="lazy" // Mejorar performance en móviles
-              />
-              <div className={styles.listCardContent}>
-                <div className={styles.listCardHeader}>
-                  <span 
-                    className={styles.listCardCategory}
-                    style={{ background: colorCategoria(sitio.categoria) }}
+            <div key={sitio.id} className={styles.listCard}>
+              <button
+                type="button"
+                className={styles.listCardArea}
+                onClick={() => handleOpenInfoSitio(sitio)}
+              >
+                {sitio.imagen ? (
+                  <img
+                    src={sitio.imagen}
+                    alt={sitio.nombre}
+                    className={styles.listCardImage}
+                    loading="lazy" // Mejorar performance en móviles
+                  />
+                ) : (
+                  <div
+                    className={styles.listCardImage}
+                    style={{
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      background: colorSitio(sitio), color: '#fff',
+                    }}
                   >
-                    {sitio.categoria}
-                  </span>
-                  <div className={styles.listCardRating}>
-                    <Star sx={{color: 'rgb(234, 179, 8)'}}/> {sitio.calificacion}
-                    <span className={styles.ratingCount}>({sitio.resenas})</span>
+                    <Landscape sx={{ fontSize: 40 }} />
                   </div>
+                )}
+                <div className={styles.listCardContent}>
+                  <div className={styles.listCardHeader}>
+                    <span 
+                      className={styles.listCardCategory}
+                      style={{ background: colorSitio(sitio) }}
+                    >
+                      {textoExperiencias(sitio)}
+                    </span>
+                    {sitio.demo && <Chip size="small" color="warning" label="Ejemplo" />}
+                  </div>
+                  <h3 className={styles.listCardTitle}>{sitio.nombre}</h3>
+                  <p className={styles.listCardLocation}>
+                    <PushPin sx={{color: '#f43d72', fontSize: '1rem'}}/> 
+                    {sitio.ubicacion}
+                  </p>
+                  <p className={styles.listCardDescription}>
+                    {truncar(sitio.descripcion, 120)}
+                  </p>
                 </div>
-                <h3 className={styles.listCardTitle}>{sitio.nombre}</h3>
-                <p className={styles.listCardLocation}>
-                  <PushPin sx={{color: '#f43d72', fontSize: '1rem'}}/> 
-                  {sitio.ubicacion}
-                </p>
-                <p className={styles.listCardDescription}>
-                  {truncar(sitio.descripcion, 120)}
-                </p>
-                <div className={styles.listCardFooter}>
-                  <span className={styles.listCardPrice}>
-                    <MonetizationOn sx={{color: '#eb974a'}} /> 
-                    {sitio.precio}
-                  </span>
-                </div>
+              </button>
+              <div className={styles.listCardAcciones}>
+                <BotonMiPlan sitio={sitio} fullWidth />
               </div>
-            </button>
+            </div>
           ))
         )}
       </div>

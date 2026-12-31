@@ -108,8 +108,8 @@
 
 .searchInput:focus {
   outline: none;
-  border-color: var(--verde-boyaca);
-  box-shadow: 0 4px 16px rgba(11, 102, 35, 0.15);
+  border-color: var(--esmeralda);
+  box-shadow: 0 4px 16px rgba(0, 155, 119, 0.15);
   transform: translateY(-1px);
 }
 
@@ -151,6 +151,60 @@
   animation: slideInDown 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   border-radius: 16px;
 }
+/* El mapa llena exactamente su contenedor. Si fuera más alto (las alturas en vh
+   de app.css), el contenedor lo recorta y Leaflet centra los encuadres en una
+   zona que en parte no se ve. */
+.mapa_wrapper :global(.leaflet-container) {
+  height: 100%;
+}
+
+/* ---------- Leyenda plegable ---------- */
+.leyenda {
+  position: absolute;
+  right: 5px;
+  bottom: 0;
+  padding: 4px;
+  min-width: 130px;
+}
+
+.leyendaBoton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--esmeralda-profundo);
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.leyendaBoton:hover {
+  background: rgba(0, 155, 119, 0.1);
+}
+
+.leyendaLista {
+  list-style: none;
+  margin: 0;
+  padding: 2px 8px 6px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.leyendaLista li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .map_footer {
   position: absolute !important;
   bottom: 10px;
@@ -203,7 +257,7 @@
   left: 50%;
   width: 0;
   height: 2px;
-  background: var(--verde-boyaca);
+  background: var(--esmeralda);
   transform: translateX(-50%);
   transition: width var(--transition-normal);
 }
@@ -213,10 +267,10 @@
 }
 
 .map_button.active {
-  background: linear-gradient(135deg, var(--verde-boyaca) 0%, var(--verde-boyaca-light) 100%);
+  background: linear-gradient(135deg, var(--esmeralda) 0%, var(--esmeralda-claro) 100%);
   color: white;
   border-color: transparent;
-  box-shadow: 0 4px 16px rgba(11, 102, 35, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 155, 119, 0.4);
   transform: translateY(-2px);
 }
 
@@ -374,12 +428,12 @@
 .popupPrice {
   font-size: 14px;
   font-weight: 600;
-  color: #059669;
+  color: var(--coral-oscuro);
 }
 
 .popup_button {
   width: 100%;
-  background: linear-gradient(135deg, #0b6623 0%, #0d7d2d 100%);
+  background: linear-gradient(135deg, var(--esmeralda-oscuro) 0%, #00849a 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -388,7 +442,7 @@
   font-size: 13px;
   font-weight: 600;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 8px rgba(11, 102, 35, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 155, 119, 0.3);
   position: relative;
   overflow: hidden;
   white-space: nowrap;
@@ -413,9 +467,9 @@
 }
 
 .popup_button:hover {
-  background: linear-gradient(135deg, #094d1b 0%, #0b6623 100%);
+  background: linear-gradient(135deg, var(--esmeralda-profundo) 0%, var(--esmeralda-oscuro) 100%);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(11, 102, 35, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 155, 119, 0.4);
 }
 
 .popup_button:active {
@@ -462,15 +516,33 @@
   border-radius: var(--border-radius-lg);
   box-shadow: var(--shadow-md);
   transition: all var(--transition-smooth);
-  cursor: pointer;
   border: 2px solid transparent;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.listCardArea {
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+.listCardAcciones {
+  padding: 0 16px 16px;
 }
 
 .listCard:hover {
   transform: translateY(-6px) scale(1.01);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-  border-color: var(--verde-boyaca-light);
+  border-color: var(--esmeralda-claro);
 }
 
 .listCardImage {
@@ -501,21 +573,6 @@
   color: white;
 }
 
-.listCardRating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #1f2937;
-}
-
-.ratingCount {
-  color: #6b7280;
-  font-size: 12px;
-  font-weight: 400;
-}
-
 .listCardTitle {
   margin: 0;
   font-size: 18px;
@@ -537,25 +594,8 @@
   line-height: 1.5;
 }
 
-.listCardFooter {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 8px;
-  padding-top: 12px;
-  border-top: 1px solid #e5e7eb;
-}
-
-.listCardPrice {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--verde-boyaca-light);
-  display: flex;
-  align-items: center;
-}
-
 .listCardButton {
-  background: linear-gradient(135deg, #0b6623 0%, #0d7d2d 100%);
+  background: linear-gradient(135deg, var(--esmeralda-oscuro) 0%, #00849a 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -567,7 +607,7 @@
 }
 
 .listCardButton:hover {
-  background: linear-gradient(135deg, #094d1b 0%, #0b6623 100%);
+  background: linear-gradient(135deg, var(--esmeralda-profundo) 0%, var(--esmeralda-oscuro) 100%);
   transform: translateY(-2px);
 }
 
@@ -618,25 +658,35 @@
 
 @media (max-width: 768px) {
   :root {
-    --header-height: 57px;
+    --header-height: 49px;
   }
   .header_main {
-    padding: 8px;
+    padding: 4px 8px;
     gap: 8px;
+    flex-wrap: nowrap;
   }
   
+  /* Llena la pantalla entre el menú (48px), la barra de filtros (49px) y los botones de abajo */
   .mapa_wrapper {
-    height: 400px;
-    min-height: 400px;
+    height: calc(100dvh - 97px - var(--nav-inferior));
+    min-height: 320px;
   }
   
+  /* La lista fluye con la página, así que el panel no puede medir lo que mide la lista */
+  .sidebar {
+    bottom: auto;
+    height: calc(100dvh - 97px - var(--nav-inferior));
+  }
+
   .listView {
     grid-template-columns: 1fr;
     margin-left: 0 !important;
+    max-height: none;
   }
   
   .map_footer {
-    bottom: 5px;
+    /* Encima de los créditos del mapa, que deben quedar visibles */
+    bottom: 40px;
     left: 5px;
     right: 5px;
     transform: none;
@@ -658,8 +708,10 @@
     height: 36px;
   }
   
-  .glass_panel:first-child {
-    display: none;
+  /* Sobre la fila de botones para no taparlos */
+  .leyenda {
+    right: 0;
+    bottom: 56px;
   }
   .boton_filtros{
     width: 40px;
@@ -673,11 +725,6 @@
   
   .header_main > * {
     justify-content: center;
-  }
-  
-  .mapa_wrapper {
-    height: 350px;
-    min-height: 350px;
   }
   
   .listCard {
@@ -721,11 +768,6 @@
 }
 
 @media (max-width: 360px) {
-  .mapa_wrapper {
-    height: 300px;
-    min-height: 300px;
-  }
-  
   .listView {
     padding: 4px;
     gap: 8px;
