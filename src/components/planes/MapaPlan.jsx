@@ -42,7 +42,7 @@ const MapaPlan = ({ paradas }) => {
             <div style={{ padding: 12, minWidth: 160 }}>
               <strong>{i + 1}. {parada.sitio.nombre}</strong>
               <p style={{ margin: "4px 0 8px", fontSize: 12 }}>
-                Día {parada.dia} · {parada.duracion}
+                Día {parada.dia} · {parada.duracion ?? "Tiempo de visita pendiente"}
               </p>
               <Link to={`/sitios/${parada.sitio.id}`}>Ver ficha del sitio →</Link>
             </div>

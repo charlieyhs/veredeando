@@ -3,6 +3,7 @@ import { Box, Breadcrumbs, Button, Chip, Grid, Paper, Typography } from "@mui/ma
 import { ArrowBack } from "@mui/icons-material";
 import InfoSitio from "../components/maps/dialogs/InfoSitio";
 import ComoLlegar from "../components/maps/dialogs/ComoLlegar";
+import BotonMiPlan from "../components/miplan/BotonMiPlan";
 import TarjetaPlan from "../components/planes/TarjetaPlan";
 import TarjetaLugar from "../components/lugares/TarjetaLugar";
 import NoEncontradoPage from "./NoEncontradoPage";
@@ -53,6 +54,7 @@ const SitioDetallePage = () => {
           <Chip label={textoExperiencias(sitio)} size="small" sx={{ bgcolor: color, color: "#fff" }} />
           {sitio.demo && <Chip label="Ejemplo" size="small" color="warning" />}
         </Box>
+        <BotonMiPlan sitio={sitio} size="large" sx={{ mb: 3, width: { xs: "100%", sm: "auto" } }} />
         <InfoSitio sitio={sitio} />
         <Box sx={{ mt: 3 }}>
           <ComoLlegar sitio={sitio} />

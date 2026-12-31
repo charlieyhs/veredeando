@@ -23,6 +23,10 @@ const FUNCIONES = [
     titulo: "Planes turísticos",
     texto: "Revisa recorridos armados con varios sitios para aprovechar mejor tu visita.",
   },
+  {
+    titulo: "Mi plan",
+    texto: "Agrega los sitios que te gusten, repártelos por día y comparte el recorrido por WhatsApp. No necesitas cuenta.",
+  },
 ];
 
 /** Diálogo que explica para qué sirve la página. Se abre desde el menú superior. */

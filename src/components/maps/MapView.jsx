@@ -41,6 +41,8 @@ const MapView = ({ sitios, municipios = [], onOpenInfo, enfoque }) => {
       <MapContainer
         center={[5.6513754, -74.1571872]}
         zoom={13}
+        // Medio nivel de zoom: en celular la provincia se ve más grande y caben más nombres.
+        zoomSnap={0.5}
         zoomControl={false}
       >
         <TileLayer {...TILE_STYLES[mapStyle]} />

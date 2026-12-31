@@ -51,15 +51,28 @@ export const textoPlanes = (n) => `${n} ${n === 1 ? 'plan' : 'planes'}`;
 
 export const textoDuracion = (dias) => (dias === 1 ? '1 día' : `${dias} días`);
 
-/** Ruta en Google Maps que pasa por todas las paradas en orden. */
-export function urlRutaGoogleMaps(paradas) {
+/** Ruta en Google Maps que pasa por todas las paradas en orden. Sin `origen`, sale de la ubicación actual. */
+export function urlRutaGoogleMaps(paradas, origen) {
   const puntos = paradas.map((p) => p.sitio.coords.join(','));
   if (puntos.length === 0) return null;
   const destino = puntos.at(-1);
   const intermedios = puntos.slice(0, -1);
   const params = new URLSearchParams({ api: '1', destination: destino, travelmode: 'driving' });
+  if (origen) params.set('origin', origen.sitio.coords.join(','));
   if (intermedios.length > 0) params.set('waypoints', intermedios.join('|'));
   return `https://www.google.com/maps/dir/?${params}`;
+}
+
+/** En el navegador del celular Google Maps admite 3 paradas intermedias, más el destino. */
+const PARADAS_POR_RUTA = 4;
+
+/** Rutas para recorrer las paradas; si no caben en una, cada parte sale de donde terminó la anterior. */
+export function rutasGoogleMaps(paradas) {
+  const rutas = [];
+  for (let i = 0; i < paradas.length; i += PARADAS_POR_RUTA) {
+    rutas.push(urlRutaGoogleMaps(paradas.slice(i, i + PARADAS_POR_RUTA), paradas[i - 1]));
+  }
+  return rutas;
 }
 
 /** Planes con al menos una parada en el municipio. */

@@ -15,6 +15,7 @@ import {
 
 import InfoSitio from "./InfoSitio";
 import ComoLlegar from "./ComoLlegar";
+import BotonMiPlan from "../../miplan/BotonMiPlan";
 import { useState } from "react";
 import { Link } from "react-router";
 import { colorSitio, textoExperiencias } from "../../../utils/experiencias";
@@ -93,7 +94,8 @@ const DialogInfoSitio = ({ sitio, open, onClose, onVerEnMapa }) => {
         {comoLlegar ? <ComoLlegar sitio={sitio} /> : <InfoSitio sitio={sitio} />}
       </DialogContent>
 
-      <DialogActions sx={{ p: 3, gap: 1, flexWrap: "wrap" }}>
+      <DialogActions sx={{ p: 3, gap: 1, flexWrap: "wrap", "& > :not(style) ~ :not(style)": { ml: 0 } }}>
+        <BotonMiPlan sitio={sitio} fullWidth />
         <Button
           component={Link}
           to={`/sitios/${sitio.id}`}

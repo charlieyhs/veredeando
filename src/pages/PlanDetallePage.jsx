@@ -4,76 +4,19 @@ import {
   Box, Button, Chip, Divider, Grid, List, ListItem, ListItemIcon, ListItemText, Paper, Tooltip, Typography,
 } from "@mui/material";
 import {
-  ArrowBack, CalendarMonth, Cancel, CheckCircle, Directions, Place, Schedule, TrendingUp, Verified, WhatsApp,
+  ArrowBack, CalendarMonth, Cancel, CheckCircle, Directions, Place, TrendingUp, Verified, WhatsApp,
 } from "@mui/icons-material";
 import MapaPlan from "../components/planes/MapaPlan";
+import { Parada, Seccion, Trayecto } from "../components/planes/Itinerario";
 import NoEncontradoPage from "./NoEncontradoPage";
 import {
-  distanciaKm, formatearPrecio, obtenerPlan, paradasPorDia, textoDuracion, urlRutaGoogleMaps,
+  formatearPrecio, obtenerPlan, paradasPorDia, textoDuracion, urlRutaGoogleMaps,
 } from "../utils/planes";
-import { colorSitio, textoExperiencias } from "../utils/experiencias";
 
 const urlWhatsApp = (numero, titulo) =>
   `https://wa.me/${numero}?text=${encodeURIComponent(
     `Hola, me interesa el plan "${titulo}" que vi en Veredeando.`
   )}`;
-
-const Seccion = ({ titulo, children }) => (
-  <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, mb: 3 }}>
-    <Typography variant="h6" component="h2" sx={{ fontWeight: "bold", color: "success.main", mb: 2 }}>
-      {titulo}
-    </Typography>
-    {children}
-  </Paper>
-);
-
-const Parada = ({ parada }) => {
-  const { sitio } = parada;
-  const color = colorSitio(sitio);
-  return (
-    <Box sx={{ display: "flex", gap: 2, alignItems: "flex-start" }}>
-      <Box
-        sx={{
-          flexShrink: 0, width: 32, height: 32, borderRadius: "50%", bgcolor: "success.main", color: "#fff",
-          display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold",
-        }}
-      >
-        {parada.numero}
-      </Box>
-      {sitio.imagen && (
-        <Box
-          component="img"
-          src={sitio.imagen}
-          alt={sitio.nombre}
-          loading="lazy"
-          sx={{ width: { xs: 72, sm: 110 }, height: { xs: 72, sm: 80 }, objectFit: "cover", borderRadius: 2, flexShrink: 0 }}
-        />
-      )}
-      <Box sx={{ minWidth: 0 }}>
-        <Typography
-          component={Link}
-          to={`/sitios/${sitio.id}`}
-          sx={{ fontWeight: "bold", color: "text.primary", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
-        >
-          {sitio.nombre}
-        </Typography>
-        <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap", my: 0.5 }}>
-          <Chip size="small" label={textoExperiencias(sitio)} sx={{ bgcolor: color, color: "#fff" }} />
-          <Typography variant="body2" color="text.secondary" sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-            <Schedule fontSize="small" /> {parada.duracion}
-          </Typography>
-        </Box>
-        {parada.nota && <Typography variant="body2">{parada.nota}</Typography>}
-      </Box>
-    </Box>
-  );
-};
-
-const Trayecto = ({ desde, hasta }) => (
-  <Typography variant="caption" color="text.secondary" sx={{ display: "block", ml: "15px", pl: 3, py: 1, borderLeft: "2px dashed", borderColor: "divider" }}>
-    ≈ {distanciaKm(desde.sitio.coords, hasta.sitio.coords).toFixed(1)} km en línea recta
-  </Typography>
-);
 
 const PlanDetallePage = () => {
   const { slug } = useParams();

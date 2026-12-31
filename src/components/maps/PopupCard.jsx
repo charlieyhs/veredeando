@@ -1,6 +1,7 @@
 import styles from './mapa.module.css';
 import { colorSitio, textoExperiencias } from '../../utils/experiencias';
 import { truncar } from '../../utils/texto';
+import BotonMiPlan from '../miplan/BotonMiPlan';
 
 const PopupCard = ({ sitio, onOpenInfo }) => {
   return (
@@ -21,6 +22,7 @@ const PopupCard = ({ sitio, onOpenInfo }) => {
         <p className={styles.popupDescription}>
           {truncar(sitio.descripcion, 100)}
         </p>
+        <BotonMiPlan sitio={sitio} fullWidth sx={{ my: 1 }} />
         <button
           onClick={(e) => {
             e.stopPropagation();

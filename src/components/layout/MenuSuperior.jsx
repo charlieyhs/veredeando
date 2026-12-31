@@ -16,6 +16,7 @@ import {
 } from "@mui/material";
 import { Close, HelpOutline, Landscape, Menu } from "@mui/icons-material";
 import AcercaDe from "./AcercaDe";
+import ContadorMiPlan from "./ContadorMiPlan";
 import { SECCIONES } from "./secciones";
 
 const estiloBoton = {
@@ -28,6 +29,9 @@ const estiloBoton = {
   "&.active": { bgcolor: "var(--sol)", color: "var(--esmeralda-profundo)" },
   "&:focus-visible": { outline: "2px solid var(--blanco)", outlineOffset: 2 },
 };
+
+const IconoSeccion = ({ seccion: { icono: Icono, contador } }) =>
+  contador ? <ContadorMiPlan><Icono /></ContadorMiPlan> : <Icono />;
 
 const Marca = ({ onClick }) => (
   <Box
@@ -82,7 +86,7 @@ const MenuSuperior = () => {
           color: "var(--blanco)",
         }}
       >
-        <Toolbar sx={{ gap: 2, width: "100%", maxWidth: 1200, mx: "auto", px: { xs: 2, sm: 3 } }}>
+        <Toolbar sx={{ minHeight: { xs: 48, md: 64 }, gap: 2, width: "100%", maxWidth: 1200, mx: "auto", px: { xs: 2, sm: 3 } }}>
           <Marca />
 
           <Box
@@ -90,16 +94,16 @@ const MenuSuperior = () => {
             aria-label="Secciones"
             sx={{ display: { xs: "none", md: "flex" }, gap: 0.5, ml: "auto" }}
           >
-            {SECCIONES.map(({ to, label, icono: Icono, end }) => (
+            {SECCIONES.map((seccion) => (
               <Button
-                key={to}
+                key={seccion.to}
                 component={NavLink}
-                to={to}
-                end={end}
-                startIcon={<Icono />}
+                to={seccion.to}
+                end={seccion.end}
+                startIcon={<IconoSeccion seccion={seccion} />}
                 sx={estiloBoton}
               >
-                {label}
+                {seccion.label}
               </Button>
             ))}
             <Button startIcon={<HelpOutline />} aria-haspopup="dialog" onClick={abrirAcercaDe} sx={estiloBoton}>
@@ -145,20 +149,20 @@ const MenuSuperior = () => {
         </Box>
         <nav aria-label="Secciones">
           <List>
-            {SECCIONES.map(({ to, label, icono: Icono, end }) => (
+            {SECCIONES.map((seccion) => (
               <ListItemButton
-                key={to}
+                key={seccion.to}
                 component={NavLink}
-                to={to}
-                end={end}
+                to={seccion.to}
+                end={seccion.end}
                 onClick={cerrar}
                 sx={{
                   "&.active": { bgcolor: "rgba(0, 105, 79, 0.1)", color: "success.main" },
                   "&.active .MuiListItemIcon-root": { color: "success.main" },
                 }}
               >
-                <ListItemIcon><Icono /></ListItemIcon>
-                <ListItemText primary={label} slotProps={{ primary: { sx: { fontWeight: 600 } } }} />
+                <ListItemIcon><IconoSeccion seccion={seccion} /></ListItemIcon>
+                <ListItemText primary={seccion.label} slotProps={{ primary: { sx: { fontWeight: 600 } } }} />
               </ListItemButton>
             ))}
             <ListItemButton aria-haspopup="dialog" onClick={abrirAcercaDe}>
