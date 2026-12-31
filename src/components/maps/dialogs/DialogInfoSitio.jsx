@@ -15,13 +15,14 @@ import {
 
 import InfoSitio from "./InfoSitio";
 import ComoLlegar from "./ComoLlegar";
+import BotonMiPlan from "../../miplan/BotonMiPlan";
 import { useState } from "react";
 import { Link } from "react-router";
-import { colorCategoria } from "../../../utils/mapsUtil";
+import { colorSitio, textoExperiencias } from "../../../utils/experiencias";
 
 const DialogInfoSitio = ({ sitio, open, onClose, onVerEnMapa }) => {
   const [comoLlegar, setComoLlegar] = useState(false);
-  const color = colorCategoria(sitio.categoria);
+  const color = colorSitio(sitio);
   const pantallaPequena = useMediaQuery("(max-width: 768px)");
 
   const abrirDialogoRuta = () => {
@@ -44,7 +45,7 @@ const DialogInfoSitio = ({ sitio, open, onClose, onVerEnMapa }) => {
       slotProps={{
         paper: {
           sx: {
-            background: "linear-gradient(145deg, #0a2a1d 0%, #143b2b 100%)",
+            background: "linear-gradient(145deg, #003d2e 0%, #006b5a 100%)",
             color: "#fff",
             borderRadius: 3,
             border: `1px solid ${color}40`,
@@ -73,7 +74,7 @@ const DialogInfoSitio = ({ sitio, open, onClose, onVerEnMapa }) => {
               {sitio.nombre}
             </h2>
             <Chip
-              label={sitio.categoria}
+              label={textoExperiencias(sitio)}
               size="small"
               sx={{
                 backgroundColor: color,
@@ -81,6 +82,7 @@ const DialogInfoSitio = ({ sitio, open, onClose, onVerEnMapa }) => {
                 mt: 1,
               }}
             />
+            {sitio.demo && <Chip label="Ejemplo" size="small" color="warning" sx={{ mt: 1, ml: 1 }} />}
           </Box>
         </Box>
         <IconButton onClick={onClose} sx={{ color: "#fff" }}>
@@ -92,7 +94,8 @@ const DialogInfoSitio = ({ sitio, open, onClose, onVerEnMapa }) => {
         {comoLlegar ? <ComoLlegar sitio={sitio} /> : <InfoSitio sitio={sitio} />}
       </DialogContent>
 
-      <DialogActions sx={{ p: 3, gap: 1, flexWrap: "wrap" }}>
+      <DialogActions sx={{ p: 3, gap: 1, flexWrap: "wrap", "& > :not(style) ~ :not(style)": { ml: 0 } }}>
+        <BotonMiPlan sitio={sitio} fullWidth />
         <Button
           component={Link}
           to={`/sitios/${sitio.id}`}

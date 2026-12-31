@@ -6,12 +6,12 @@ const planes = listarPlanes();
 
 const PlanesPage = () => (
   <div className="pagina">
-    <title>Planes turísticos | Rincones Boyacá</title>
+    <title>Planes turísticos | Veredeando</title>
     <Typography variant="h4" component="h1" sx={{ fontWeight: "bold", color: "success.main" }}>
       Planes turísticos
     </Typography>
     <Typography sx={{ mt: 1, mb: 2 }}>
-      Recorridos armados por operadores locales, con itinerario, ruta y la historia de cada sitio.
+      Recorridos por el occidente de Boyacá armados por operadores locales, con itinerario, ruta y la historia de cada sitio.
     </Typography>
     {planes.some((p) => p.demo) && (
       <Alert severity="info" sx={{ mb: 3 }}>

@@ -4,74 +4,19 @@ import {
   Box, Button, Chip, Divider, Grid, List, ListItem, ListItemIcon, ListItemText, Paper, Tooltip, Typography,
 } from "@mui/material";
 import {
-  ArrowBack, CalendarMonth, Cancel, CheckCircle, Directions, Place, Schedule, TrendingUp, Verified, WhatsApp,
+  ArrowBack, CalendarMonth, Cancel, CheckCircle, Directions, Place, TrendingUp, Verified, WhatsApp,
 } from "@mui/icons-material";
 import MapaPlan from "../components/planes/MapaPlan";
+import { Parada, Seccion, Trayecto } from "../components/planes/Itinerario";
 import NoEncontradoPage from "./NoEncontradoPage";
 import {
-  distanciaKm, formatearPrecio, obtenerPlan, paradasPorDia, textoDuracion, urlRutaGoogleMaps,
+  formatearPrecio, obtenerPlan, paradasPorDia, textoDuracion, urlRutaGoogleMaps,
 } from "../utils/planes";
-import { colorCategoria } from "../utils/mapsUtil";
 
 const urlWhatsApp = (numero, titulo) =>
   `https://wa.me/${numero}?text=${encodeURIComponent(
-    `Hola, me interesa el plan "${titulo}" que vi en Rincones Boyacá.`
+    `Hola, me interesa el plan "${titulo}" que vi en Veredeando.`
   )}`;
-
-const Seccion = ({ titulo, children }) => (
-  <Paper sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3, mb: 3 }}>
-    <Typography variant="h6" component="h2" sx={{ fontWeight: "bold", color: "success.main", mb: 2 }}>
-      {titulo}
-    </Typography>
-    {children}
-  </Paper>
-);
-
-const Parada = ({ parada }) => {
-  const { sitio } = parada;
-  const color = colorCategoria(sitio.categoria);
-  return (
-    <Box sx={{ display: "flex", gap: 2, alignItems: "flex-start" }}>
-      <Box
-        sx={{
-          flexShrink: 0, width: 32, height: 32, borderRadius: "50%", bgcolor: "success.main", color: "#fff",
-          display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold",
-        }}
-      >
-        {parada.numero}
-      </Box>
-      <Box
-        component="img"
-        src={sitio.imagen}
-        alt={sitio.nombre}
-        loading="lazy"
-        sx={{ width: { xs: 72, sm: 110 }, height: { xs: 72, sm: 80 }, objectFit: "cover", borderRadius: 2, flexShrink: 0 }}
-      />
-      <Box sx={{ minWidth: 0 }}>
-        <Typography
-          component={Link}
-          to={`/sitios/${sitio.id}`}
-          sx={{ fontWeight: "bold", color: "text.primary", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
-        >
-          {sitio.nombre}
-        </Typography>
-        <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap", my: 0.5 }}>
-          <Chip size="small" label={sitio.categoria} sx={{ bgcolor: color, color: "#fff" }} />
-          <Typography variant="body2" color="text.secondary" sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-            <Schedule fontSize="small" /> {parada.duracion}
-          </Typography>
-        </Box>
-        {parada.nota && <Typography variant="body2">{parada.nota}</Typography>}
-      </Box>
-    </Box>
-  );
-};
-
-const Trayecto = ({ desde, hasta }) => (
-  <Typography variant="caption" color="text.secondary" sx={{ display: "block", ml: "15px", pl: 3, py: 1, borderLeft: "2px dashed", borderColor: "divider" }}>
-    ≈ {distanciaKm(desde.sitio.coords, hasta.sitio.coords).toFixed(1)} km en línea recta
-  </Typography>
-);
 
 const PlanDetallePage = () => {
   const { slug } = useParams();
@@ -85,7 +30,7 @@ const PlanDetallePage = () => {
 
   return (
     <div className="pagina">
-      <title>{`${plan.titulo} | Rincones Boyacá`}</title>
+      <title>{`${plan.titulo} | Veredeando`}</title>
 
       <Button component={Link} to="/planes" startIcon={<ArrowBack />} color="success" sx={{ mb: 2 }}>
         Todos los planes
@@ -95,7 +40,9 @@ const PlanDetallePage = () => {
       <Box
         sx={{
           position: "relative", borderRadius: 3, overflow: "hidden", mb: 3, minHeight: { xs: 220, sm: 320 },
-          backgroundImage: `linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.1)), url(${plan.imagen})`,
+          backgroundImage: plan.imagen
+            ? `linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.1)), url(${plan.imagen})`
+            : "linear-gradient(120deg, #003d2e 0%, #009b77 70%, #00b4c8 100%)",
           backgroundSize: "cover", backgroundPosition: "center", color: "#fff",
           display: "flex", flexDirection: "column", justifyContent: "flex-end", p: { xs: 2, sm: 4 },
         }}

@@ -15,7 +15,7 @@ const AjustarRecorrido = ({ coords }) => {
     const bounds = L.latLngBounds(coords);
     const encuadrar = () => {
       map.invalidateSize();
-      map.fitBounds(bounds, { padding: [40, 40] });
+      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
     };
     encuadrar();
     const observer = new ResizeObserver(encuadrar);

@@ -1,9 +1,26 @@
 :root {
-  --verde-boyaca: #1b5e20;
-  --verde-boyaca-light: #2e7d32;
+  /* Paleta Veredeando: esmeralda, agua caribe, sol y atardecer */
+  --esmeralda: #009b77;
+  --esmeralda-claro: #00b894;
+  --esmeralda-oscuro: #00694f;
+  --esmeralda-profundo: #003d2e;
+  --turquesa: #00b4c8;
+  --sol: #ffc233;
+  --coral: #ff5e5b;
+  --coral-oscuro: #e63e36;
+  --arena: #fff6e5;
   --blanco: #f5f5f5;
+  /* Alto de los botones fijos de abajo (0 en escritorio, donde no aparecen) */
+  --nav-inferior: 0px;
   --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mismo corte (md de MUI) que NavInferior y el menú superior */
+@media (max-width: 899.95px) {
+  :root {
+    --nav-inferior: calc(56px + env(safe-area-inset-bottom));
+  }
 }
 
 * {
@@ -18,10 +35,11 @@ body {
 
 .app {
   min-height: 100vh;
-  background: linear-gradient(135deg, #e8f5e9 0%, #b2dfdb 50%, #c8e6c9 100%);
+  background: linear-gradient(135deg, var(--arena) 0%, #e0f7f4 50%, #ffefd6 100%);
   display: flex;
   flex-direction: column;
   position: relative;
+  padding-bottom: var(--nav-inferior);
   /* clip (y no hidden) para no romper el position: sticky del menú superior */
   overflow-x: clip;
 }
@@ -35,7 +53,7 @@ body {
   padding: 0.5rem 1rem;
   border-radius: 8px;
   background: var(--blanco);
-  color: var(--verde-boyaca);
+  color: var(--esmeralda-oscuro);
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);
@@ -48,6 +66,17 @@ body {
 
 .app-content:focus {
   outline: none;
+}
+
+.acerca-de-intro {
+  margin: 0 0 0.8rem;
+}
+
+.acerca-de-lista {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
 }
 
 .pagina {
@@ -65,7 +94,7 @@ body {
 
 /* ---------- Footer ---------- */
 .app-footer {
-  background: linear-gradient(135deg, var(--verde-boyaca) 0%, #14451a 100%);
+  background: linear-gradient(135deg, var(--esmeralda-profundo) 0%, #002219 100%);
   color: var(--blanco);
   position: relative;
   z-index: 1;
@@ -118,8 +147,7 @@ body {
   transition: var(--transition-smooth);
 }
 
-.app-footer-columna a:hover,
-.app-footer-repo:hover {
+.app-footer-columna a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -145,12 +173,6 @@ body {
 
 .app-footer-inferior p {
   opacity: 0.8;
-}
-
-.app-footer-repo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
 }
 
 @media (max-width: 768px) {
@@ -193,7 +215,7 @@ body {
 }
 
 .leaflet-popup-content strong {
-  color: var(--verde-boyaca);
+  color: var(--esmeralda);
   font-size: 1.1rem;
 }
 
@@ -205,7 +227,7 @@ body {
   border-radius: 8px !important;
   border: none !important;
   background: white !important;
-  color: var(--verde-boyaca) !important;
+  color: var(--esmeralda) !important;
   font-weight: bold !important;
   transition: var(--transition-smooth) !important;
 }
@@ -218,7 +240,7 @@ body {
 }
 
 .leaflet-control-zoom a:hover {
-  background: var(--verde-boyaca-light) !important;
+  background: var(--esmeralda-claro) !important;
   color: white !important;
   transform: scale(1.1);
 }
@@ -274,4 +296,90 @@ body {
   .leaflet-container {
     height: 75vh;
   }
+}
+/* ---------- Marcador de municipio en el mapa ---------- */
+.marcador-municipio-wrapper {
+  background: none;
+  border: none;
+  overflow: visible;
+}
+
+/* El ícono mide 0x0 y su origen es el casco urbano: el punto se centra ahí
+   y el nombre cuelga debajo, centrado. */
+.marcador-municipio-wrapper .marcador-municipio-punto {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--esmeralda-profundo);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.marcador-municipio {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--esmeralda-profundo);
+  color: #fff;
+  font: 700 12px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  border: 2px solid var(--sol);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.marcador-municipio--derecha {
+  top: -12px;
+  left: 9px;
+  transform: none;
+}
+
+.marcador-municipio--izquierda {
+  top: -12px;
+  left: -9px;
+  transform: translateX(-100%);
+}
+
+.marcador-municipio-punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sol);
+}
+
+/* ---------- Burbuja de lugares agrupados ---------- */
+.marcador-grupo-wrapper {
+  background: none;
+  border: none;
+}
+
+.marcador-grupo {
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.marcador-grupo:hover {
+  transform: scale(1.1);
+}
+
+.marcador-grupo span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--esmeralda-profundo);
+  color: #fff;
+  font: 800 15px/1 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  border: 2px solid #fff;
 }

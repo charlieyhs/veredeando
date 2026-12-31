@@ -1,20 +1,23 @@
-# Rincones Boyacá
+# Veredeando
 
-Mapa interactivo para descubrir sitios turísticos de Boyacá (Colombia). Muestra los lugares sobre un mapa con marcadores por categoría, permite filtrarlos y buscarlos, y cambiar a una vista de lista con tarjetas. Cada sitio abre una ficha con descripción, actividades, galería, horario, precio y calificación.
+Mapa interactivo para descubrir sitios turísticos del occidente de Boyacá (Colombia). Muestra los sitios sobre un mapa, permite buscarlos y filtrarlos por experiencia y municipio, y cambiar a una vista de lista con tarjetas. Cada sitio abre una ficha con su descripción y qué se puede hacer allí.
 
-🔗 **Demo:** https://charlieyhs.github.io/rincones_boyaca/
+> Los sitios, planes y empresas actuales son de ejemplo y están marcados así en la interfaz.
+
+🔗 **Demo:** https://charlieyhs.github.io/veredeando/
 
 ## Funcionalidades
 
 - **Mapa interactivo** con [Leaflet](https://leafletjs.com/) y tres estilos de capa: satélite (Esri), mapa (OSM Humanitarian) y suave (CARTO).
-- **Marcadores por categoría**: Histórico, Monumento, Colonial y Natural, cada una con su color y leyenda.
-- **Filtros** por texto (nombre, descripción, ubicación; sin distinguir tildes ni mayúsculas) y por categoría.
-- **Vista mapa / lista**, con un switch en móvil y botones en escritorio.
+- **Marcadores por experiencia**: cascadas, miradores, minas, cultura, caminatas y aves, cada una con su color.
+- **Filtros** por texto (nombre, descripción, ubicación; sin distinguir tildes ni mayúsculas) y por experiencia y municipio.
+- **Vista mapa / lista**; la lista tiene enlace propio (`/?vista=lista`).
 - **Ficha del sitio** en un diálogo (pantalla completa en pantallas pequeñas), con **Ver en mapa** para centrar el sitio y **Cómo llegar** para abrir la ruta en Google Maps o Waze.
 - **Mi ubicación**: centra el mapa en la posición del usuario (geolocalización del navegador).
 - **Planes turísticos** (`/planes`): recorridos de operadores con itinerario por día, ruta numerada en el mapa, precio, qué incluye y contacto por WhatsApp. Por ahora los planes y empresas son de ejemplo.
-- **Páginas con URL propia** para cada plan (`/planes/:slug`) y cada sitio (`/sitios/:id`), para compartirlas por enlace.
-- **Diseño responsive**: en dispositivos táctiles el marcador abre directamente la ficha; en escritorio muestra un popup previo.
+- **Mi plan** (`/mi-plan`): el viajero agrega sitios desde el pin, la lista o la ficha, los reparte por día, cambia el orden y abre la ruta de cada día en Google Maps. Se guarda en el navegador (`localStorage`), sin cuenta, y se comparte por WhatsApp con un enlace que contiene el plan (`/mi-plan?p=otanche.coscuez_san-martin&fecha=2027-02-15&personas=4`: `.` separa sitios y `_` separa días).
+- **Páginas con URL propia** para cada plan (`/planes/:slug`), sitio (`/sitios/coscuez`) y municipio (`/municipios/:slug`), para compartirlas por enlace.
+- **Diseño responsive**: en celular, los botones **Mapa** y **Mi plan** quedan fijos abajo; en dispositivos táctiles el marcador abre directamente la ficha; en escritorio muestra un popup previo.
 
 ## Tecnologías
 
@@ -25,7 +28,7 @@ Mapa interactivo para descubrir sitios turísticos de Boyacá (Colombia). Muestr
 | Mapas | Leaflet 1.9 + React Leaflet 5 |
 | Rutas | React Router 7 |
 | Build | Vite (rolldown-vite) |
-| Calidad | ESLint 9 |
+| Calidad | ESLint 9 y Vitest |
 
 ## Requisitos
 
@@ -35,13 +38,13 @@ Mapa interactivo para descubrir sitios turísticos de Boyacá (Colombia). Muestr
 ## Primeros pasos
 
 ```bash
-git clone https://github.com/charlieyhs/rincones_boyaca.git
-cd rincones_boyaca
+git clone https://github.com/charlieyhs/veredeando.git
+cd veredeando
 npm install
 npm run dev
 ```
 
-La app queda disponible en `http://localhost:5173/rincones_boyaca/`.
+La app queda disponible en `http://localhost:5173/veredeando/`.
 
 ## Scripts
 
@@ -51,22 +54,30 @@ La app queda disponible en `http://localhost:5173/rincones_boyaca/`.
 | `npm run build` | Build de producción en la carpeta `dist/` |
 | `npm run preview` | Sirve localmente el build de producción |
 | `npm run lint` | Ejecuta ESLint |
+| `npm test` | Ejecuta las pruebas de «Mi plan» y de las rutas de Google Maps |
 
 ## Estructura del proyecto
 
 ```
 src/
-├── App.jsx                     # Layout principal (header + mapa)
+├── App.jsx                     # Layout principal y rutas
 ├── main.jsx                    # Punto de entrada, tema de MUI
 ├── constants.js                # Constantes globales (colores)
 ├── data/
-│   └── sitios.js               # Catálogo de sitios turísticos
-├── context/                    # Contexto de filtros
-├── providers/                  # MapFiltersProvider: estado y lógica de filtrado
-├── hooks/                      # useMapFilters
+│   ├── sitios.js               # Catálogo de sitios turísticos
+│   ├── municipios.js           # Municipios del occidente de Boyacá
+│   └── planes.js               # Planes y empresas
+├── context/                    # Contextos de filtros y de «Mi plan»
+├── providers/                  # MapFiltersProvider (filtros) y MiPlanProvider (plan del viajero)
+├── hooks/                      # useMapFilters y useMiPlan
 ├── utils/
-│   ├── mapsUtil.js             # Colores por categoría e íconos SVG de marcadores
+│   ├── experiencias.js         # Experiencias: nombres y colores
+│   ├── lugares.js              # Consultas de sitios y municipios
+│   ├── planes.js               # Consultas y formato de planes, rutas de Google Maps
+│   ├── miPlan.js               # Reglas de «Mi plan»: días, orden, guardado y enlace
+│   ├── mapsUtil.js             # Íconos de los marcadores
 │   └── texto.js                # Recorte de textos y normalización para búsquedas
+├── components/miplan/          # Botón, días, datos del viaje y compartir de «Mi plan»
 └── components/maps/
     ├── Mapa.jsx                # Contenedor: cabecera, filtros, vista mapa/lista
     ├── MapView.jsx             # Mapa Leaflet, capas y marcadores
@@ -77,11 +88,10 @@ src/
     ├── PopupCard.jsx           # Popup del marcador (escritorio)
     ├── MarcadoresVisibles.jsx  # Ajusta el zoom para mostrar los sitios filtrados
     ├── UbicacionActual.jsx     # Centra el mapa en la ubicación del usuario
-    ├── dialogs/
-    │   ├── DialogInfoSitio.jsx # Diálogo de la ficha y sus acciones
-    │   ├── InfoSitio.jsx       # Contenido de la ficha del sitio
-    │   └── ComoLlegar.jsx      # Enlaces de ruta a Google Maps y Waze
-    └── toggle/ViewMode.jsx     # Switch mapa/lista en móvil
+    └── dialogs/
+        ├── DialogInfoSitio.jsx # Diálogo de la ficha y sus acciones
+        ├── InfoSitio.jsx       # Contenido de la ficha del sitio
+        └── ComoLlegar.jsx      # Enlaces de ruta a Google Maps y Waze
 ```
 
 ## Agregar un sitio turístico
@@ -90,25 +100,23 @@ Los sitios están en [`src/data/sitios.js`](src/data/sitios.js). Para añadir un
 
 ```js
 {
-  id: '5',
+  id: 'nombre-del-lugar',          // aparece en el enlace: /sitios/nombre-del-lugar
+  municipio: 'otanche',            // slug de data/municipios.js
   nombre: 'Nombre del lugar',
-  categoria: 'NATURAL',            // HISTORICO | MONUMENTO | COLONIAL | NATURAL
-  imagen: 'https://...',           // imagen principal
+  experiencias: ['CASCADAS', 'CAMINATAS'], // la primera define el color del pin
   descripcion: 'Descripción del lugar...',
-  ubicacion: 'Municipio, Boyacá',
-  horario: 'Todos los días: 8:00 AM - 5:00 PM',
-  precio: 'Entrada gratuita',
-  actividades: [{ id: '5-1', nombre: 'Senderismo' }],
-  galeria: [{ id: '5-1', url: 'https://...' }],
-  calificacion: 4.5,
-  resenas: 10,
+  ubicacion: 'Vereda, Municipio, Boyacá',
+  actividades: [{ id: 'nombre-del-lugar-1', nombre: 'Senderismo' }],
   coords: [5.65, -74.15],          // [latitud, longitud]
+  demo: true,                      // sin verificar: se muestra como "Ejemplo"
 }
 ```
 
-Campo opcional: `historia` (texto largo; se muestra en la ficha si existe).
+Campos opcionales: `tiempoVisitaMin` (minutos de visita; «Mi plan» los suma por día y, si faltan, los muestra como pendientes), `imagen`, `galeria` (`[{ id, url }]`), `horario`, `precio` e `historia`. Se muestran solo si existen; agrégalos únicamente con información confirmada y fotos del lugar con permiso.
 
-El color de cada sitio sale de su categoría. Las categorías y sus colores se definen en [`src/utils/mapsUtil.js`](src/utils/mapsUtil.js).
+Quita `demo: true` solo cuando los datos del sitio estén verificados.
+
+Las experiencias y sus colores se definen en [`src/utils/experiencias.js`](src/utils/experiencias.js).
 
 ## Agregar un plan turístico
 
@@ -121,7 +129,7 @@ Los planes y empresas están en [`src/data/planes.js`](src/data/planes.js). Un p
   titulo: 'Nombre del plan',
   empresaId: 'e1',                  // id de una empresa en `empresas`
   resumen: 'Descripción corta...',
-  imagen: 'https://...',
+  imagen: 'https://...',           // opcional
   duracionDias: 1,
   dificultad: 'Fácil',
   precio: { valor: 100000, moneda: 'COP', unidad: 'por persona' },
@@ -129,7 +137,7 @@ Los planes y empresas están en [`src/data/planes.js`](src/data/planes.js). Un p
   incluye: ['Guía'],
   noIncluye: ['Entradas'],
   paradas: [
-    { sitioId: '1', dia: 1, duracion: '2 h', nota: 'Qué se hace aquí' },
+    { sitioId: 'coscuez', dia: 1, duracion: '2 h', nota: 'Qué se hace aquí' },
   ],
 }
 ```
@@ -140,14 +148,13 @@ Si la empresa tiene `whatsapp` (formato internacional, p. ej. `'573001234567'`),
 
 La app se publica en **GitHub Pages** con GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):
 
-1. Cada push a `main` (o una ejecución manual del workflow) instala dependencias, corre `npm run lint` y `npm run build`.
+1. Cada push a `main` (o una ejecución manual del workflow) instala dependencias, corre `npm run lint`, `npm test` y `npm run build`.
 2. Copia `dist/index.html` a `dist/404.html`, para que GitHub Pages cargue la app al entrar directo a una ruta como `/planes`.
 3. El contenido de `dist/` se sube como artefacto y se despliega en Pages.
-4. `vite.config.js` usa `base: "/rincones_boyaca/"`, que coincide con la ruta del repositorio en Pages.
+4. `vite.config.js` usa `base: "/veredeando/"`, que coincide con la ruta del repositorio en Pages.
 
 La carpeta `dist/` no se versiona. En *Settings → Pages* el origen debe ser **GitHub Actions**.
 
 ## Créditos
 
 - Teselas de mapa: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Humanitarian OpenStreetMap Team, © CARTO, © Esri.
-- Algunas fotografías de ejemplo provienen de [Unsplash](https://unsplash.com/).
